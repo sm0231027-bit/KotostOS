@@ -14,8 +14,4 @@ qt_add_executable(launcher
     main.cpp
 )
 
-set_target_properties(launcher PROPERTIES
-    QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
-)
-
 target_link_libraries(launcher PRIVATE Qt6::Widgets)
