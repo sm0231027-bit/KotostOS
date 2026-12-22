@@ -21,10 +21,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install NDK
+      - name: Install Android SDK components
         run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.1.8937393"
-
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager \
+            "platform-tools" \
+            "platforms;android-34" \
+            "build-tools;34.0.0" \
+            "ndk;25.1.8937393"
       - name: Install Qt Desktop
         uses: jurplel/install-qt-action@v4
         with:
